@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackTech AI - منصة التعلم الذكية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --accent: #00ff88;
+            --accent-dark: #00cc6a;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: #111111;
+            --light-text: #ffffff;
+            --gray-text: #b0b0b0;
+            --ai-bubble: #1a3a1a;
+            --user-bubble: #2d2d2d;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* الهيدر */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+            padding: 1rem 2rem;
+            border-bottom: 3px solid var(--accent);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: var(--accent);
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .points-display {
+            background: var(--accent-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--light-text);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* القسم الرئيسي */
+        .hero-section {
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--primary) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light-text) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray-text);
+            margin-bottom: 3rem;
+        }
+
+        /* نظام التحفيز */
+        .gamification-section {
+            padding: 4rem 2rem;
+            background: var(--darker-bg);
+        }
+
+        .gamification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .game-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* لوحة المتصدرين */
+        .leaderboard {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .rank {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .rank-1 { background: var(--gold); color: #000; }
+        .rank-2 { background: var(--silver); color: #000; }
+        .rank-3 { background: var(--bronze); color: #000; }
+
+        /* المساعد الذكي */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,255,136,0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .ai-assistant:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-container {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 2px solid var(--accent);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .chat-header {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem;
+            border-radius: 13px 13px 0 0;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .ai-message {
+            background: var(--ai-bubble);
+            margin-right: auto;
+        }
+
+        .user-message {
+            background: var(--user-bubble);
+            margin-left: auto;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: #2d2d2d;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 20px;
+            color: var(--light-text);
+            margin-left: 0.5rem;
+        }
+
+        /* الإنجازات */
+        .achievements {
+            padding: 4rem 2rem;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            opacity: 0.5;
+            transition: all 0.3s;
+        }
+
+        .achievement-card.unlocked {
+            opacity: 1;
+            border: 2px solid var(--accent);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* المسابقات */
+        .competitions {
+            padding: 4rem 2rem;
+            background: var(--darker-bg);
+        }
+
+        .competition-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .prize-pool {
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* الأزرار */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--light-text);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>BlackTech AI</h1>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="points-display">
+                    <i class="fas fa-star"></i>
+                    <span id="points">1,250</span> نقطة
+                </div>
+                <div class="level-badge">
+                    <i class="fas fa-trophy"></i>
+                    المستوى <span id="level">5</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">تعلم البرمجة أصبح مغامرة!</h1>
+            <p class="hero-subtitle">اكسب النقاط، احصل على الإنجازات، وتنافس مع الأصدقاء أثناء تعلم البرمجة</p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="startAdventure()">
+                    <i class="fas fa-play"></i>
+                    ابدأ المغامرة
+                </button>
+                <button class="btn btn-secondary" onclick="showLeaderboard()">
+                    <i class="fas fa-trophy"></i>
+                    لوحة المتصدرين
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نظام التحفيز -->
+    <section class="gamification-section">
+        <h2 style="text-align: center; margin-bottom: 3rem; color: var(--accent);">🎮 نظام المكافآت</h2>
+        <div class="gamification-grid">
+            <div class="game-card">
+                <div class="game-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3>تحدي الأيام المتتالية</h3>
+                <p>اكسب نقاط إضافية كل يوم تواصل فيه التعلم</p>
+                <div class="streak">🔥 7 أيام متتالية</div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3>أسئلة مفاجئة</h3>
+                <p>أجب على الأسئلة المفاجئة واربح نقاط سريعة</p>
+                <button class="btn btn-primary" onclick="surpriseQuestion()">جرب حظك!</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>التحدي الجماعي</h3>
+                <p>انضم إلى فريق وتنافسوا مع فرق أخرى</p>
+                <div class="team-progress">🛠️ فريق المطورين: 75%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لوحة المتصدرين -->
+    <section class="leaderboard">
+        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--accent);">
+            <i class="fas fa-crown"></i> المتصدرون هذا الأسبوع
+        </h3>
+        <div class="leaderboard-item">
+            <div class="rank rank-1">1</div>
+            <div class="user-info">
+                <strong>أحمد محمد</strong>
+                <div>2,450 نقطة</div>
+            </div>
+        </div>
+        <div class="leaderboard-item">
+            <div class="rank rank-2">2</div>
+            <div class="user-info">
+                <strong>فاطمة علي</strong>
+                <div>2,100 نقطة</div>
+            </div>
+        </div>
+        <div class="leaderboard-item">
+            <div class="rank rank-3">3</div>
+            <div class="user-info">
+                <strong>يوسف خالد</strong>
+                <div>1,950 نقطة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الإنجازات -->
+    <section class="achievements">
+        <h2 style="text-align: center; margin-bottom: 3rem; color: var(--accent);">🏆 الإنجازات</h2>
+        <div class="achievement-grid">
+            <div class="achievement-card unlocked">
+                <div class="achievement-icon">🚀</div>
+                <h4>البداية القوية</h4>
+                <p>أكمل أول درس لك</p>
+            </div>
+            <div class="achievement-card unlocked">
+                <div class="achievement-icon">💻</div>
+                <h4>مبرمج مبتدئ</h4>
+                <p>اكتب 100 سطر كود</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">🎯</div>
+                <h4>دقة الإجابات</h4>
+                <p>أجب على 50 سؤال بشكل صحيح</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">🏃‍♂️</div>
+                <h4>عداء سريع</h4>
+                <p>أكمل تحدي في أقل من دقيقة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- المسابقات -->
+    <section class="competitions">
+        <h2 style="text-align: center; margin-bottom: 3rem; color: var(--accent);">⚡ المسابقات الحية</h2>
+        <div class="competition-card">
+            <h3>⚔️ تحدي البرمجة السريعة</h3>
+            <p>اكتب كود يحل المشكلة في أقصر وقت ممكن</p>
+            <p>⏰ ينتهي بعد: 2 يوم 5 ساعة</p>
+            <div class="prize-pool">الجائزة: 500 نقطة</div>
+            <button class="btn btn-primary" style="margin-top: 1rem;">انضم للتحدي</button>
+        </div>
+
+        <div class="competition-card">
+            <h3>🧩 تحدي الخوارزميات</h3>
+            <p>حل 5 مشاكل خوارزميات خلال 24 ساعة</p>
+            <p>⏰ ينتهي بعد: 1 يوم 12 ساعة</p>
+            <div class="prize-pool">الجائزة: 750 نقطة</div>
+            <button class="btn btn-primary" style="margin-top: 1rem;">انضم للتحدي</button>
+        </div>
+    </section>
+
+    <!-- المساعد الذكي -->
+    <div class="ai-assistant" onclick="toggleChat()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <i class="fas fa-robot"></i> مساعد BlackTech AI
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai-message">
+                مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك في تعلم البرمجة اليوم؟
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="اكتب سؤالك هنا...">
+            <button class="btn btn-primary" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // المساعد الذكي
+        function toggleChat() {
+            const chat = document.getElementById('chatContainer');
+            chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const messages = document.getElementById('chatMessages');
+            const message = input.value.trim();
+
+            if (message) {
+                // رسالة المستخدم
+                const userMsg = document.createElement('div');
+                userMsg.className = 'message user-message';
+                userMsg.textContent = message;
+                messages.appendChild(userMsg);
+
+                // رد المساعد
+                setTimeout(() => {
+                    const aiMsg = document.createElement('div');
+                    aiMsg.className = 'message ai-message';
+                    aiMsg.textContent = generateAIResponse(message);
+                    messages.appendChild(aiMsg);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        function generateAIResponse(message) {
+            const responses = [
+                "هذا سؤال رائع! دعني أشرح لك...",
+                "أعلم أن هذا الموضوع قد يكون صعباً في البداية، لكنك ستتقنه مع الممارسة!",
+                "هل تريد أن أعطيك مثالاً عملياً على هذا المفهوم؟",
+                "لقد سألت عن هذا في الوقت المناسب! هذا المفهوم مهم جداً للمبرمجين.",
+                "دعنا نتعمق أكثر في هذا الموضوع مع بعض الأمثلة العملية.",
+                "أرى أنك تتقدم بشكل رائع! استمر في التعلم."
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // نظام التحفيز
+        function startAdventure() {
+            alert('🚀 هيا بنا نبدأ رحلة التعلم! سأكون معك في كل خطوة.');
+        }
+
+        function showLeaderboard() {
+            alert('🏆 تحقق من المتصدرين! يمكنك أن تكون التالي!');
+        }
+
+        function surpriseQuestion() {
+            const questions = [
+                "ما هو ناتج print(2 + 3 * 2) في Python؟",
+                "كم عدد أنواع البيانات الأساسية في Python؟",
+                "ما الفرق بين List و Tuple في Python؟"
+            ];
+            const question = questions[Math.floor(Math.random() * questions.length)];
+            alert(`❓ سؤال مفاجئ: ${question}\n\nأجب بشكل صحيح لتربح 50 نقطة!`);
+        }
+
+        // إدخال الرسائل باستخدام Enter
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
